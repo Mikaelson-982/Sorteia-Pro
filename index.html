@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SorteiaPro — Central de Sorteios</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2640;--line:#2b3858;--text:#f3f6ff;--muted:#9eaccb;--blue:#668cff;--cyan:#49d5cf;--gold:#ffc968;--good:#63d9a1;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b2b53 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:white;background:var(--blue);transition:.18s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#263452;border:1px solid var(--line)}.teal{background:#147d7b}.gold{background:#9a6a1b}.danger{background:#8c3447}.ghost{background:transparent;border:1px solid var(--line)}
+header{max-width:1400px;margin:auto;padding:25px 26px 14px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:25px;font-weight:900;color:#081326;box-shadow:0 8px 25px #4b83ff44}.brand h1{margin:0;font-size:22px;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+main{max-width:1400px;margin:auto;padding:10px 26px 45px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:18px 0 23px}.hero h2{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-1.2px}.hero p{margin:7px 0 0;color:var(--muted)}.badge{border:1px solid #3d5b90;background:#18294b;color:#b9ccff;padding:7px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px}.sidebar,.card{background:linear-gradient(160deg,#17223a,#111a2d);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 45px #0002}.sidebar{padding:14px;height:max-content;position:sticky;top:15px}.side-title{font-size:11px;color:#8293b7;text-transform:uppercase;letter-spacing:1.4px;padding:9px 10px}.mode{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;color:#cbd5ed;padding:11px;border-radius:10px;font-weight:600;margin:2px 0}.mode span:first-child{width:25px;text-align:center;font-size:18px}.mode.active{background:#2a3b63;color:white;box-shadow:inset 3px 0 var(--cyan)}.mode:hover{background:#223252;transform:none}
+.content{min-width:0}.card{padding:22px;margin-bottom:18px}.card h3{margin:0 0 4px;font-size:18px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c5d0e7;font-weight:650}input,textarea,select{width:100%;background:#0d1527;color:var(--text);border:1px solid #344361;border-radius:10px;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #668cff22}textarea{min-height:155px;resize:vertical}small,.hint{color:var(--muted);font-size:12px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.resultbox{background:linear-gradient(145deg,#1a2a4b,#111a2d);border:1px solid #3b5484;border-radius:16px;padding:19px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#9eb5e8}.winner{font-size:clamp(25px,4vw,39px);font-weight:850;overflow-wrap:anywhere;margin:10px 0;color:#fff}.result-note{font-size:12px;color:var(--muted)}.statrow{display:flex;gap:9px;margin-top:12px}.stat{flex:1;background:#0d1629;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{background:#253451;border:1px solid #3a4b6c;padding:6px 10px;border-radius:30px;font-size:12px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #293653;font-size:13px}.history-item:last-child{border:0}.history-item span:last-child{color:var(--muted);white-space:nowrap}.hidden{display:none!important}.wheel-wrap{display:grid;place-items:center;position:relative;padding:12px}.pointer{position:absolute;top:0;z-index:2;font-size:28px;color:var(--gold);filter:drop-shadow(0 2px 3px #000)}canvas{max-width:100%;height:auto}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#202d49;color:#b8c6e2;padding:8px 12px;font-size:13px}.tab.active{background:#4969b5;color:white}.footer{text-align:center;color:#7182a4;font-size:12px;padding:15px}.notice{padding:11px 13px;border:1px solid #3b6480;background:#142d3d;color:#b9e9ee;border-radius:11px;font-size:12px;margin-top:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.side-title{display:none}.mode{white-space:nowrap;width:auto}.split{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}}
+@media(max-width:560px){header,main{padding-left:14px;padding-right:14px}.header-actions button{padding:9px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:16px}.brand p{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">S</div><div><h1>SorteiaPro</h1><p>Sua central completa de sorteios</p></div></div>
+ <div class="header-actions"><button class="secondary" id="exportHistory">↓ Exportar histórico</button><button class="ghost" id="clearHistory">Limpar histórico</button></div>
+</header>
+<main>
+ <section class="hero"><div><h2>Todo sorteio começa aqui.</h2><p>Organize participantes, escolha vencedores, forme equipes e muito mais.</p></div><div class="badge">✦ Ferramenta gratuita • dados salvos neste dispositivo</div></section>
+ <div class="layout">
+  <nav class="sidebar">
+   <div class="side-title">Tipos de sorteio</div>
+   <button class="mode active" data-mode="wheel"><span>🎡</span> Roleta de nomes</button>
+   <button class="mode" data-mode="names"><span>👥</span> Sorteio de nomes</button>
+   <button class="mode" data-mode="numbers"><span>🔢</span> Números aleatórios</button>
+   <button class="mode" data-mode="teams"><span>🧑‍🤝‍🧑</span> Formar equipes</button>
+   <button class="mode" data-mode="order"><span>📋</span> Ordem aleatória</button>
+   <button class="mode" data-mode="yesno"><span>⚖️</span> Sim ou não</button>
+   <button class="mode" data-mode="dice"><span>🎲</span> Dados</button>
+   <button class="mode" data-mode="cards"><span>🃏</span> Cartas</button>
+   <button class="mode" data-mode="lottery"><span>🍀</span> Combinações numéricas</button>
+   <button class="mode" data-mode="raffle"><span>🎟️</span> Números de bilhetes</button>
+   <button class="mode" data-mode="groups"><span>🧩</span> Dividir em grupos</button>
+   <button class="mode" data-mode="picker"><span>✨</span> Escolha personalizada</button>
+  </nav>
+  <section class="content">
+   <div class="card">
+    <h3 id="modeTitle">Roleta de nomes</h3><p class="sub" id="modeDesc">Adicione participantes e gire a roleta para escolher alguém.</p>
+    <div class="tabs" id="tabs"><button class="tab active" data-tab="manual">Lista de participantes</button><button class="tab" data-tab="quick">Gerar números</button></div>
+    <div id="manualPanel">
+     <div class="formgrid">
+      <div class="field full"><label for="entries">Participantes / opções (um por linha ou separados por vírgula)</label><textarea id="entries" placeholder="Ana&#10;Bruno&#10;Carla&#10;Daniel"></textarea><div class="row"><button class="secondary" id="sample">Carregar exemplo</button><button class="secondary" id="shuffleInput">Embaralhar lista</button><button class="secondary" id="clearInput">Limpar lista</button><span class="hint" id="entryCount">0 opções</span></div></div>
+      <div class="field"><label for="winners">Quantidade de vencedores</label><input id="winners" type="number" min="1" max="100" value="1"></div>
+      <div class="field"><label for="duplicates">Permitir repetir vencedor?</label><select id="duplicates"><option value="no">Não — sem repetição</option><option value="yes">Sim — com repetição</option></select></div>
+     </div>
+    </div>
+    <div id="quickPanel" class="hidden">
+     <div class="formgrid">
+      <div class="field"><label for="minNum">Número mínimo</label><input id="minNum" type="number" value="1"></div>
+      <div class="field"><label for="maxNum">Número máximo</label><input id="maxNum" type="number" value="100"></div>
+      <div class="field"><label for="quantity">Quantidade a sortear</label><input id="quantity" type="number" value="1" min="1" max="500"></div>
+      <div class="field"><label for="numRepeat">Repetição</label><select id="numRepeat"><option value="no">Sem repetição</option><option value="yes">Com repetição</option></select></div>
+     </div>
+    </div>
+    <div class="actions"><button id="drawBtn">🎯 Sortear agora</button><button class="secondary" id="resetBtn">↺ Reiniciar</button><button class="teal" id="copyResult">Copiar resultado</button></div>
+    <div class="notice" id="modeNotice">Dica: você pode colar uma lista grande diretamente neste campo. Cada linha será considerada uma opção.</div>
+   </div>
+   <div class="split">
+    <div class="card">
+     <h3>Resultado do sorteio</h3><p class="sub">O resultado mais recente aparece abaixo.</p>
+     <div class="resultbox"><div class="result-label" id="resultLabel">Aguardando sorteio</div><div class="winner" id="winner">Boa sorte! ✨</div><div class="result-note" id="resultNote">Configure as opções e clique em “Sortear agora”.</div></div>
+     <div class="statrow"><div class="stat"><b id="statTotal">0</b><span>Opções</span></div><div class="stat"><b id="statDraws">0</b><span>Sorteios</span></div><div class="stat"><b id="statWinners">0</b><span>Selecionados</span></div></div>
+     <div class="list" id="resultList"></div>
+    </div>
+    <div class="card" id="visualCard"><h3>Visualização</h3><p class="sub" id="visualDesc">A roleta representa as opções cadastradas.</p><div class="wheel-wrap"><div class="pointer">▼</div><canvas id="wheel" width="270" height="270"></canvas></div></div>
+   </div>
+   <div class="card"><div class="row" style="justify-content:space-between"><div><h3>Histórico recente</h3><p class="sub" style="margin:3px 0 0">Seus resultados ficam salvos neste navegador.</p></div><button class="secondary" id="exportResults">Exportar resultados</button></div><div id="history"><p class="hint">Nenhum sorteio realizado ainda.</p></div></div>
+  </section>
+ </div>
+ <div class="footer">SorteiaPro • Os sorteios são executados localmente no seu navegador. Para sorteios oficiais, use regras públicas e uma ferramenta auditável.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const modes={
+ wheel:['Roleta de nomes','Adicione participantes e gire a roleta para escolher alguém.','A roleta é ilustrativa; a seleção é feita por sorteio aleatório.'],
+ names:['Sorteio de nomes','Escolha um ou vários nomes de uma lista, sem complicação.','Cada participante é tratado como uma opção independente.'],
+ numbers:['Números aleatórios','Defina um intervalo e sorteie números inteiros.','Informe os limites do intervalo, inclusive.'],
+ teams:['Formar equipes','Distribua participantes em equipes de tamanho equilibrado.','A lista será embaralhada antes da divisão.'],
+ order:['Ordem aleatória','Crie uma sequência aleatória com todos os participantes.','Útil para apresentações, filas, tarefas e dinâmicas.'],
+ yesno:['Sim ou não','Deixe uma pergunta e receba uma resposta aleatória.','Uma escolha divertida para decisões simples — não use em decisões importantes.'],
+ dice:['Dados','Lance dados de diferentes faces e quantidades.','Simulação de dados para jogos e atividades.'],
+ cards:['Cartas','Retire cartas aleatórias de um baralho.','Cada carta retirada sai do baralho nesta rodada.'],
+ lottery:['Combinações numéricas','Gere combinações aleatórias dentro de um intervalo.','Gerador recreativo de combinações; não prevê resultados nem aumenta chances.'],
+ raffle:['Números de bilhetes','Sorteie números de uma faixa de bilhetes.','Informe a numeração inicial e final dos bilhetes.'],
+ groups:['Dividir em grupos','Separe a lista em grupos com quantidade definida.','Os grupos ficam equilibrados; a diferença entre tamanhos será de no máximo 1.'],
+ picker:['Escolha personalizada','Sorteie opções personalizadas da sua lista.','Use nomes, tarefas, temas, perguntas, brindes ou qualquer outra opção.']
+};
+let mode='wheel',tab='manual',drawCount=0,lastResults=[],history=JSON.parse(localStorage.getItem('sorteiapro_history')||'[]'),cardDeck=[];
+const randInt=(min,max)=>{const range=max-min+1;if(range<=0)throw Error('Intervalo inválido.');if(window.crypto?.getRandomValues){const a=new Uint32Array(1);const limit=Math.floor(4294967296/range)*range;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=limit);return min+x%range}return Math.floor(Math.random()*range)+min};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=randInt(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function entries(){return $('entries').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)}
+function updateCount(){$('entryCount').textContent=entries().length+' opções';$('statTotal').textContent=mode==='numbers'||mode==='raffle'?Math.max(0,Number($('maxNum').value)-Number($('minNum').value)+1):entries().length;drawWheel()}
+function showMode(m){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('modeTitle').textContent=modes[m][0];$('modeDesc').textContent=modes[m][1];$('modeNotice').textContent=modes[m][2];$('tabs').classList.toggle('hidden',['yesno','dice','cards'].includes(m));$('manualPanel').classList.toggle('hidden',tab!=='manual'||['yesno','dice','cards'].includes(m));$('quickPanel').classList.toggle('hidden',tab!=='quick'&&!['numbers','raffle','lottery'].includes(m));if(['numbers','raffle','lottery'].includes(m))setTab('quick');else if(!['yesno','dice','cards'].includes(m))setTab('manual');$('visualCard').classList.toggle('hidden',['yesno','dice','cards'].includes(m));$('drawBtn').textContent=({wheel:'🎡 Girar roleta',dice:'🎲 Lançar dados',cards:'🃏 Retirar carta',teams:'🧑‍🤝‍🧑 Formar equipes',order:'📋 Gerar ordem'})[m]||'🎯 Sortear agora';$('visualDesc').textContent=m==='wheel'?'A roleta representa as opções cadastradas.':'Prévia das opções cadastradas.';updateCount();resetResult()}
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$('manualPanel').classList.toggle('hidden',t!=='manual');$('quickPanel').classList.toggle('hidden',t!=='quick');}
+function resetResult(){$('resultLabel').textContent='Aguardando sorteio';$('winner').textContent='Boa sorte! ✨';$('resultNote').textContent='Configure as opções e clique em “Sortear agora”.';$('resultList').innerHTML='';lastResults=[];$('statWinners').textContent='0'}
+function renderResult(title,items,note){lastResults=items.map(String);$('resultLabel').textContent=title;$('winner').textContent=items.length===1?String(items[0]):items.length+' resultados';$('resultNote').textContent=note||items.join(' • ');$('resultList').innerHTML=items.map((x,i)=>`<span class="chip">${i+1}. ${escapeHtml(String(x))}</span>`).join('');$('statWinners').textContent=items.length;drawCount++;$('statDraws').textContent=drawCount;saveHistory(title,items)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveHistory(type,items){history.unshift({date:new Date().toLocaleString('pt-BR'),type,items});history=history.slice(0,50);localStorage.setItem('sorteiapro_history',JSON.stringify(history));renderHistory()}
+function renderHistory(){$('history').innerHTML=history.length?history.slice(0,12).map(h=>`<div class="history-item"><span><b>${escapeHtml(h.type)}</b> — ${escapeHtml(h.items.join(', '))}</span><span>${escapeHtml(h.date)}</span></div>`).join(''):'<p class="hint">Nenhum sorteio realizado ainda.</p>'}
+function drawWheel(){let c=$('wheel'),ctx=c.getContext('2d'),a=entries().slice(0,30),cx=135,cy=135,r=126;ctx.clearRect(0,0,270,270);if(!a.length)a=['Adicione opções'];let colors=['#5478d8','#21a6a0','#d18c37','#825ac8','#ca5c78','#3989b9'];let angle=-Math.PI/2,step=2*Math.PI/a.length;a.forEach((v,i)=>{ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,angle+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#10192b';ctx.lineWidth=2;ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(angle+step/2);ctx.fillStyle='white';ctx.font='bold 10px Arial';ctx.textAlign='right';ctx.fillText(v.length>17?v.slice(0,16)+'…':v,r-9,3);ctx.restore();angle+=step});ctx.beginPath();ctx.arc(cx,cy,18,0,Math.PI*2);ctx.fillStyle='#f1f4ff';ctx.fill();ctx.strokeStyle='#18243c';ctx.lineWidth=4;ctx.stroke()}
+function getQuick(){let min=Number($('minNum').value),max=Number($('maxNum').value),q=Number($('quantity').value);if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||max<min)throw Error('Informe um intervalo válido de números inteiros.');if(!Number.isInteger(q)||q<1||q>500)throw Error('A quantidade deve ficar entre 1 e 500.');let repeat=$('numRepeat').value==='yes';if(!repeat&&q>max-min+1)throw Error('Não há números suficientes no intervalo para essa quantidade sem repetição.');let out=[];if(repeat){for(let i=0;i<q;i++)out.push(randInt(min,max))}else{let range=max-min+1;if(range>1000000){let used=new Set();while(out.length<q){let n=randInt(min,max);if(!used.has(n)){used.add(n);out.push(n)}}}else out=shuffle(Array.from({length:range},(_,i)=>min+i)).slice(0,q)}return out}
+function draw(){try{let a=entries(),q=Math.max(1,Math.min(100,Number($('winners').value)||1)),repeat=$('duplicates').value==='yes',out=[];
+if(mode==='yesno'){let answer=randInt(0,1)?'SIM':'NÃO';renderResult('Resposta aleatória',[answer],'Resultado aleatório — não substitui uma decisão consciente.');return}
+if(mode==='dice'){let n=Math.max(1,Math.min(50,Number(prompt('Quantos dados deseja lançar?', '2'))||2)),faces=Math.max(2,Math.min(1000,Number(prompt('Quantas faces por dado?', '6'))||6));out=Array.from({length:n},()=>randInt(1,faces));renderResult('Resultado dos dados',out,'Total: '+out.reduce((s,x)=>s+x,0));return}
+if(mode==='cards'){if(!cardDeck.length)cardDeck=shuffle(Array.from({length:52},(_,i)=>{let suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];return ranks[i%13]+suits[Math.floor(i/13)]}));out=[cardDeck.pop()];renderResult('Carta retirada',out,'Cartas restantes no baralho: '+cardDeck.length);return}
+if(['numbers','raffle','lottery'].includes(mode)||tab==='quick'){if(mode==='lottery'){$('quantity').value=Math.max(1,Math.min(100,Number($('quantity').value)||6));if($('quantity').value==='1')$('quantity').value=6}out=getQuick();renderResult(mode==='raffle'?'Bilhete sorteado':mode==='lottery'?'Combinação gerada':'Números sorteados',out,'Intervalo: '+$('minNum').value+' a '+$('maxNum').value);return}
+if(!a.length)throw Error('Adicione pelo menos uma opção à lista.');if(mode==='teams'||mode==='groups'){let shuffled=shuffle(a),size=Number(prompt(mode==='teams'?'Quantas equipes deseja formar?':'Quantas pessoas por grupo?',mode==='teams'?'2':'4'));if(!Number.isInteger(size)||size<1)throw Error('Informe uma quantidade válida.');let groups=[];if(mode==='teams'){groups=Array.from({length:Math.min(size,a.length)},()=>[]);shuffled.forEach((x,i)=>groups[i%groups.length].push(x))}else{for(let i=0;i<shuffled.length;i+=size)groups.push(shuffled.slice(i,i+size))}let flat=groups.map((g,i)=>'Grupo '+(i+1)+': '+g.join(', '));renderResult('Divisão concluída',flat,groups.length+' grupos formados.');return}
+if(mode==='order'){out=shuffle(a);renderResult('Ordem aleatória',out,'Todos os participantes foram organizados em ordem aleatória.');return}
+if(!repeat&&q>a.length)throw Error('A quantidade de vencedores não pode ser maior que o número de opções sem repetição.');let pool=[...a];for(let i=0;i<q;i++){let ix=randInt(0,pool.length-1);out.push(pool[ix]);if(!repeat)pool.splice(ix,1)}renderResult(mode==='wheel'?'Vencedor da roleta':mode==='names'?'Nome sorteado':'Resultado do sorteio',out,'Selecionado(s) entre '+a.length+' opção(ões).');
+}catch(e){alert(e.message)}}
+$('drawBtn').onclick=draw;$('resetBtn').onclick=()=>{resetResult();cardDeck=[]};$('entries').addEventListener('input',updateCount);$('sample').onclick=()=>{$('entries').value='Ana\\nBruno\\nCarla\\nDaniel\\nEduarda\\nFelipe\\nGabriela\\nHeitor';updateCount()};$('shuffleInput').onclick=()=>{$('entries').value=shuffle(entries()).join('\\n');updateCount()};$('clearInput').onclick=()=>{$('entries').value='';updateCount()};document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>showMode(b.dataset.mode));document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('copyResult').onclick=async()=>{if(!lastResults.length)return alert('Ainda não há resultado para copiar.');try{await navigator.clipboard.writeText(lastResults.join('\\n'));alert('Resultado copiado!')}catch{alert(lastResults.join('\\n'))}};
+function download(name,content,type='text/plain'){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\\n')}
+$('exportHistory').onclick=$('exportResults').onclick=()=>{if(!history.length)return alert('Não há histórico para exportar.');download('historico-sorteiapro.csv',csv([['Data','Tipo','Resultado'],...history.map(h=>[h.date,h.type,h.items.join(' | ')])]),'text/csv;charset=utf-8')};
+$('clearHistory').onclick=()=>{if(confirm('Deseja apagar todo o histórico salvo neste navegador?')){history=[];localStorage.removeItem('sorteiapro_history');renderHistory()}};
+$('minNum').oninput=$('maxNum').oninput=updateCount;
+renderHistory();updateCount();showMode('wheel');
+</script>
+</body></html>
